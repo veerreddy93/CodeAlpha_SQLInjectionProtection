@@ -1,0 +1,140 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>
+        <i class="fa-solid fa-shield-halved"></i>
+        SQL Injection Protection
+    </h2>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('users') }}">Users</a>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+    <div class="top-cards">
+
+        <div class="mini-card">
+            <i class="fa-solid fa-lock"></i>
+            <h3>AES-256</h3>
+            <p>Enabled</p>
+        </div>
+
+        <div class="mini-card">
+            <i class="fa-solid fa-key"></i>
+            <h3>bcrypt</h3>
+            <p>Protected</p>
+        </div>
+
+        <div class="mini-card">
+            <i class="fa-solid fa-shield"></i>
+            <h3>SQL Safe</h3>
+            <p>100%</p>
+        </div>
+
+        <div class="mini-card">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Session</h3>
+            <p>Active</p>
+        </div>
+
+    </div>
+
+    <div class="profile-card">
+
+        <h2>
+            <i class="fa-solid fa-circle-user"></i>
+            User Profile
+        </h2>
+
+        <hr>
+
+        <p><strong>Username :</strong> {{ username }}</p>
+
+        <p><strong>Email :</strong> {{ email }}</p>
+
+        <p><strong>Phone :</strong> {{ phone }}</p>
+
+    </div>
+
+    <div class="security-card">
+
+        <h2>
+            <i class="fa-solid fa-lock"></i>
+            Encrypted Phone
+        </h2>
+
+        <div class="code-box">
+
+            {{ encrypted_phone }}
+
+        </div>
+
+    </div>
+
+    <div class="attack-card">
+
+        <h2>
+
+            <i class="fa-solid fa-bug"></i>
+
+            SQL Injection Attack Simulation
+
+        </h2>
+
+        <p>Attack Input</p>
+
+        <div class="attack">
+
+' OR '1'='1
+
+        </div>
+
+        <div class="blocked">
+
+❌ Blocked Successfully
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+Developed by <strong>Goturi Rushika Reddy</strong>
+
+<br>
+
+CodeAlpha Cloud Computing Internship
+
+</footer>
+
+</body>
+</html>
+```
